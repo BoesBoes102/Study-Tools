@@ -39,4 +39,34 @@ att-absence-root {
     --_separator-color: var(--st-foreground-accent);
     --_color: var(--st-foreground-accent);
     --_range: var(--st-highlight-primary);
+
+    /* Mini calendar: selected week (range) and selected day */
+    --dna-month-view-range-bg: var(--st-highlight-primary);
+    --dna-month-view-range-start-bg: var(--st-highlight-primary);
+    --dna-month-view-range-end-bg: var(--st-highlight-primary);
+    --dna-month-view-selected-bg: var(--st-accent-primary);
+    --dna-month-view-selected-color: var(--st-contrast-accent);
+
+    /* Calendar events: keuzeblokken (open/enrolled/disabled), personal and cancelled events */
+    --sl-color-palette-orange-050: color-mix(in srgb, #ff8205 15%, var(--st-background-secondary));
+    --sl-color-palette-orange-150: color-mix(in srgb, #ff8205 25%, var(--st-background-secondary));
+    --sl-color-palette-green-050: var(--st-highlight-ok);
+    --sl-color-palette-green-100: color-mix(in srgb, var(--st-accent-ok) 30%, var(--st-background-secondary));
+    --sl-color-palette-grey-050: var(--st-highlight-subtle);
+    --sl-color-palette-yellow-100: color-mix(in srgb, #f5c518 18%, var(--st-background-secondary));
+    --sl-color-palette-yellow-150: color-mix(in srgb, #f5c518 28%, var(--st-background-secondary));
+}
+
+/* Leermiddelen: unselected toggle buttons (Digitaal / Alles / Fysiek, list / grid view) */
+lm-learning-materials-root {
+    --sl-color-foreground-neutral-bold: var(--st-foreground-primary);
+    --sl-color-foreground-neutral-plain: var(--st-foreground-primary);
+    --sl-color-foreground-neutral-subtle: var(--st-foreground-primary);
+    --sl-color-foreground-secondary-bold: var(--st-foreground-primary);
+    --sl-color-foreground-secondary-plain: var(--st-foreground-primary);
+    --sl-color-foreground-default: var(--st-foreground-primary);
+    --sl-color-foreground-selected-onBold: var(--st-contrast-accent);
+    --sl-color-foreground-primary-onBold: var(--st-contrast-accent);
+    --sl-color-icon-plain: var(--st-foreground-primary);
+    --sl-color-icon-bold: var(--st-foreground-primary);
 }

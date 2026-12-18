@@ -470,6 +470,24 @@ div.loading-overlay>div:before {
     color: var(--st-foreground-primary)
 }
 
+/* Panel top bars: theme background, titles in accent colour */
+.block h3,
+.widget h3,
+.column-container h3,
+#studiewijzer-container div.studiewijzer-list div.head {
+    background: var(--st-background-secondary) !important;
+    color: var(--st-foreground-accent) !important;
+}
+
+.block h3 b,
+.block h3 span:not(.icon-up-arrow, .icon-down-arrow),
+.widget h3 b,
+.widget h3 span,
+.column-container h3 *,
+#studiewijzer-container div.studiewijzer-list div.head span {
+    color: var(--st-foreground-accent) !important;
+}
+
 .block,
 .content-container,
 .studiewijzer-onderdeel>div.block>div.content:not(#studiewijzer-detail-container div, #studiewijzer-detail-container ul),
@@ -1793,7 +1811,42 @@ table.table-grid-layout>tbody>tr.selected {
         });
     }
 
+    // Panel titles inside the shadow-DOM pages (Leermiddelen, Agenda, Afwezigheid)
+    const shadowPanelSheet = new CSSStyleSheet();
+    shadowPanelSheet.replaceSync(`
+        h1, h2, h3, h4,
+        [slot="heading"], [slot="title"],
+        sl-panel::part(header), sl-panel::part(heading), sl-panel::part(title),
+        sl-card::part(header), sl-card::part(heading), sl-card::part(title),
+        dna-card::part(header), dna-card::part(title) {
+            color: var(--st-foreground-accent) !important;
+        }
+        sl-panel::part(header), sl-card::part(header), dna-card::part(header) {
+            background: var(--st-background-secondary) !important;
+        }
+    `);
+    const shadowPanelRoots = 'lm-learning-materials-root, cal-calendar-root, att-absence-root';
+    const styledShadowRoots = new WeakSet();
+
+    function isInsidePanelRoot(el) {
+        let node = el;
+        while (node) {
+            if (node.matches?.(shadowPanelRoots)) return true;
+            node = node.parentElement || node.getRootNode()?.host;
+        }
+        return false;
+    }
+
     function applyShadowStyles(el) {
+        const root = el.shadowRoot;
+        if (root && !styledShadowRoots.has(root) && isInsidePanelRoot(el)) {
+            styledShadowRoots.add(root);
+            root.adoptedStyleSheets = [...root.adoptedStyleSheets, shadowPanelSheet];
+            // Mutations inside shadow roots don't reach the document observer, so watch this root too
+            new MutationObserver(mutations => {
+                for (const mutation of mutations) applyShadowStylesRecursively(mutation.target);
+            }).observe(root, { childList: true, subtree: true });
+        }
         // if (el.tagName === 'DNA-BREADCRUMBS') return;
         // el.setAttribute('style', `
         //     --dna-background: var(--st-background-primary) !important;
